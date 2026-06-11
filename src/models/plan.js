@@ -5,6 +5,8 @@ const planSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
+      unique: true,
+      trim: true,
     },
     max_api_keys: {
       type: Number,
@@ -29,6 +31,6 @@ const planSchema = new mongoose.Schema(
   },
 );
 
-const Plan = mongoose.model("Plan", planeSchema);
+const Plan = mongoose.model("Plan", planSchema);
 
 export default Plan;
