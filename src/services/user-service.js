@@ -1,18 +1,25 @@
-import { UserRepository } from "../repository/index.js";
+import { UserRepository, PlanRepository } from "../repository/index.js";
 import { StatusCodes } from "http-status-codes";
 import bcrypt from "bcryptjs";
 import AppError from "../utils/errors/app-errors.js";
 import { JwtHelpers } from "../utils/common/index.js";
 
 const userRepository = new UserRepository();
+const planRepository = new PlanRepository();
 
 const createUser = async (data) => {
   try {
     const { email, password } = data;
     const hashedPassword = await bcrypt.hash(password, 10);
+
+    // to find the free plan id to inset in user
+    const planFilter = { name: "Free" };
+    const freePlan = await planRepository.getOne({ filter: planFilter });
+
     const user = await userRepository.create({
       email,
       password: hashedPassword,
+      plane_id: freePlan._id,
     });
     return user;
   } catch (error) {
